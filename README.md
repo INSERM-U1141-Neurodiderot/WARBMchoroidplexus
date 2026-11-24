@@ -157,7 +157,7 @@ publication).
 
 ## Licence
 
-[To be added]
+GNU GPL v3 License
 
 ## Contact
 
