@@ -1,0 +1,11 @@
+# Only needed to re-export the MSigDB GO:BP gene sets (scripts/analysis/A4_go_bp_msigdb_export.R).
+# The exported table is stored in data/external/go_bp_msigdb.tsv.gz, so R is optional.
+name: warbm-msigdbr
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.4
+  - r-msigdbr=26.1.1
+  - r-data.table
+  - r-curl

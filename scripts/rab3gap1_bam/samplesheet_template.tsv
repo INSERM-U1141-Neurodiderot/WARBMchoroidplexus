@@ -1,0 +1,9 @@
+Control-cell-line1_1	control_line1	BAM_DIR/Control-cell-line11.bam
+Control-cell-line1_4	control_line1	BAM_DIR/Control-cell-line14.bam
+Control-cell-line1_5	control_line1	BAM_DIR/Control-cell-line15.bam
+Control-cell-line2_1	control_line2	BAM_DIR/Control-cell-line21.bam
+Control-cell-line2_4	control_line2	BAM_DIR/Control-cell-line24.bam
+Control-cell-line2_5	control_line2	BAM_DIR/Control-cell-line25.bam
+Patient-cells_3	patient_line	BAM_DIR/Patient-cells3.bam
+Patient-cells_4	patient_line	BAM_DIR/Patient-cells4.bam
+Patient-cells_5	patient_line	BAM_DIR/Patient-cells5.bam

@@ -1,0 +1,16 @@
+name: warbm-figures
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas<3
+  - scipy
+  - matplotlib
+  - openpyxl
+  - pillow
+  - pymupdf
+  - adjusttext
+  - pip
+  - pip:
+      - pydeseq2==0.5.4   # version used in the original analysis
