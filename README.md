@@ -42,25 +42,29 @@ control-stable genes, ranked by the mean Wald statistic of the two patient compa
 
 | Article item | Script(s) |
 |---|---|
-| Fig. 1a, d–f (RAB3GAP1 complex expression, GO and development GSEA, control-stable genes) | `scripts/figures/fig1_final.py` |
-| Fig. 1b–c (allele-specific expression at c.68G>A, RNA-seq coverage of *RAB3GAP1*) | `scripts/rab3gap1_bam/quantif_plot.bash` → `scripts/figures/fig1bc_rab3gap1_ase.py` |
-| Fig. 1g, Additional file 7 (BRINP1 western blots) | `scripts/analysis/B7_brinp1_western_blot_densitometry.py` |
-| Fig. 2e (Hedgehog readout genes) | `scripts/figures/fig2e_hedgehog_cilium_readout.py` |
-| Fig. 2d, 3, 4, 5, 6, 7 and Additional file 10b (imaging quantifications) | GraphPad Prism; statistics re-checked by `scripts/analysis/B8_imaging_statistics.py` |
-| Fig. 8 (trafficking, autophagy and lipid modules) | `scripts/figures/fig8_panels.py` (`fig8_layout.py`: final page layout) |
-| Additional file 2 – Table S2 (genes changed against both control lines) | `scripts/analysis/A1_pydeseq2.py`, `A2_merge_flags_tableS2.py` |
-| Additional file 3 – Table S3 (curated gene modules, module GSEA) | `scripts/analysis/A3_module_gsea.py`, `A2_merge_flags_tableS2.py` |
-| Additional file 4 – Table S4 (GO biological process GSEA) | `scripts/analysis/A4_go_bp_msigdb_export.R`, `A4_go_bp_gsea.py` |
-| Additional file 5 – Table S5 (Genomics England PanelApp panels) | `scripts/analysis/A5_panelapp_ora.py` |
-| Additional file 6 – Fig. S1 (PCA, comparison design, control-agreement criterion) | `scripts/figures/figS1_panels_a-c.py`, `figS1_panels_d-g.py` |
-| Additional file 9 – Fig. S3 (primary-cilium genes) | `scripts/figures/figS3_cilia_heatmap.py` |
-| Additional file 10 – Fig. S4c (*CDH2* expression) | `scripts/figures/figS4c_cdh2.py` |
-| Additional file 12 – Fig. S6 (RAB18 interactors, sterol-synthesis genes) | `scripts/figures/figS6ab_rab18_interactors.py`, `figS6cd_gef_dependence_sterol.py` |
-| Additional file 14 – Fig. S8 (secretion pathways) | `scripts/figures/figS8_secretion_modes.py` |
-| Additional file 15 – Fig. S9 (energy and lipid metabolism genes) | `scripts/figures/figS9a_energy_lipid_heatmap.py`, `figS9_assembly.py` |
+| Fig. 2b–c, 3b–f, 4b–f, 5b, 5d, 6d, 7b–c and Additional file 9 – Fig. S4b (imaging quantifications) | GraphPad Prism; statistics re-checked by `scripts/analysis/B8_imaging_statistics.py` |
+| Fig. 8a, d–f (RAB3GAP1 complex expression, GO and development GSEA, control-stable genes) | `scripts/figures/fig8a-f_final.py` |
+| Fig. 8b–c (allele-specific expression at c.68G>A, RNA-seq coverage of *RAB3GAP1*) | `scripts/rab3gap1_bam/quantif_plot.bash` → `scripts/figures/fig8bc_rab3gap1_ase.py` |
+| Fig. 8g–h (Hedgehog readout genes, *CDH2*) and assembly of Fig. 8 | `scripts/figures/fig8gh_hedgehog_cdh2.py` |
+| Fig. 9 (trafficking, autophagy and lipid modules) | `scripts/figures/fig9_panels.py` (`fig9_layout.py`: final page layout) |
+| Fig. 10 (lipid-metabolism genes; SREBP targets) | `scripts/figures/figS9a_energy_lipid_heatmap.py` (a, lipid genes of the 53-gene heatmap), `figS9_assembly.py` (b) |
+| Additional file 2 – Fig. S1 (BRINP1 western blots) | `scripts/analysis/B7_brinp1_western_blot_densitometry.py` |
+| Additional file 3 – Table S2 (genes changed against both control lines) | `scripts/analysis/A1_pydeseq2.py`, `A2_merge_flags_tableS2.py` |
+| Additional file 4 – Table S3 (curated gene modules, module GSEA) | `scripts/analysis/A3_module_gsea.py`, `A2_merge_flags_tableS2.py` |
+| Additional file 5 – Table S4 (GO biological process GSEA) | `scripts/analysis/A4_go_bp_msigdb_export.R`, `A4_go_bp_gsea.py` |
+| Additional file 6 – Table S5 (Genomics England PanelApp panels) | `scripts/analysis/A5_panelapp_ora.py` |
+| Additional file 10 – Fig. S5 (PCA, comparison design, control-agreement criterion) | `scripts/figures/figS5_panels_a-c.py`, `figS5_panels_d-g.py` |
+| Additional file 11 – Fig. S6 (primary-cilium genes) | `scripts/figures/figS6_cilia_heatmap.py` |
+| Additional file 12 – Fig. S7 (secretion pathways) | `scripts/figures/figS7_secretion_modes.py` |
+| Additional file 13 – Fig. S8 (RAB18 interactors, sterol-synthesis genes) | `scripts/figures/figS8ab_rab18_interactors.py`, `figS8cd_gef_dependence_sterol.py` |
+| Additional file 14 – Fig. S9 (energy-metabolism genes) | `scripts/figures/figS9a_energy_lipid_heatmap.py` (energy genes of the 53-gene heatmap) |
 
 Figure scripts produce the data panels; final typography and assembly were done in Adobe
-Illustrator.
+Illustrator, except Fig. 8, assembled by `fig8gh_hedgehog_cdh2.py` (editable SVG and PDF with
+live text). The figures and additional files follow the numbering of the manuscript version of
+28 November 2026; each script's header gives the number it had in earlier drafts. The 53-gene
+energy/lipid heatmap drawn by `figS9a_energy_lipid_heatmap.py` was split into Fig. 10a and
+Fig. S9 outside this repository.
 
 ## Data
 
@@ -81,7 +85,7 @@ data/
                    panelapp/ (PanelApp panels at the versions given in Table S5)
   western_blot/    chemiluminescence images (BRINP1, actin)
   imaging/         imaging quantification values and Prism statistics
-  figure_panels/   panels assembled with the plots (Fig. 1, Fig. 8, Fig. S1, Fig. S9)
+  figure_panels/   panels assembled with the plots (Fig. 8, Fig. 9, Fig. S5, Fig. 10 / S9)
 ```
 
 Figure scripts read the reference result tables in `data/` (those used for the article);
@@ -90,7 +94,7 @@ analysis scripts recompute them into `results/analysis/`.
 ## Installation
 
 ```bash
-conda env create -f environment.yml          # Python 3.11, pandas, scipy, matplotlib, PyMuPDF, PyDESeq2 0.5.4
+conda env create -f environment.yml          # Python 3.11, pandas, scipy, matplotlib, PyMuPDF, svglib, PyDESeq2 0.5.4
 conda activate warbm-figures
 ```
 
@@ -103,11 +107,12 @@ Optional, only to re-export the MSigDB gene sets: `conda env create -f environme
 bash run_all.sh        # ~5 min; analyses -> results/analysis/, figures -> results/figures/
 ```
 
-Each script can also be run on its own, e.g. `python scripts/figures/figS3_cilia_heatmap.py`.
-Text in some figures is set in Arial; if it is not installed, set `ARIAL_TTF` /
-`ARIAL_BOLD_TTF` to the font files (Liberation Sans / DejaVu Sans are used otherwise).
+Each script can also be run on its own, e.g. `python scripts/figures/figS6_cilia_heatmap.py`.
+Text in some figures is set in Arial; if it is not installed, set `ARIAL_TTF`,
+`ARIAL_BOLD_TTF` (and, for Fig. 8, `ARIAL_ITALIC_TTF`, `ARIAL_BOLD_ITALIC_TTF`) to the font
+files (Liberation Sans / DejaVu Sans are used otherwise).
 
-### Allele-specific expression and coverage of RAB3GAP1 (Fig. 1b–c)
+### Allele-specific expression and coverage of RAB3GAP1 (Fig. 8b–c)
 
 This step works on the aligned reads (BAM files, from the GEO FASTQ files aligned with STAR to
 GRCh38 / Ensembl 105) and is best run on a computing cluster (`bedtools coverage` needs
@@ -116,7 +121,7 @@ GRCh38 / Ensembl 105) and is best run on a computing cluster (`bedtools coverage
 ```bash
 sed "s#BAM_DIR#/path/to/bams#" scripts/rab3gap1_bam/samplesheet_template.tsv > samplesheet.tsv
 bash scripts/rab3gap1_bam/quantif_plot.bash samplesheet.tsv Homo_sapiens.GRCh38.dna.toplevel.fa annotation_ens105_chr-prefixed.gtf
-python scripts/figures/fig1bc_rab3gap1_ase.py rab3gap1_multisample
+python scripts/figures/fig8bc_rab3gap1_ase.py rab3gap1_multisample
 ```
 
 Requirements: samtools ≥ 1.15, bcftools, bedtools, GNU awk (`gawk`) and the Python packages

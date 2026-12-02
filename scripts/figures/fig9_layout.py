@@ -1,10 +1,12 @@
 """Figure 8 - final layout (journal format) of data/figure_panels/Figure8_v2.ai.
 
+Article (manuscript 261128): Fig. 9 (Fig. 8 in earlier drafts).
+
 Source: script-36c498a2.
 This script does NOT compute the panels: it re-typesets small text in Arial 7 pt,
 rescales the figure to 170 mm width and exports PDF/PNG/TIFF.
 The script that generated Figure8_v2.ai (GSEA of trafficking/autophagy/lipid modules,
-log2FC grid) is scripts/figures/fig8_panels.py; Figure8_v2.ai is its output after Illustrator edits.
+log2FC grid) is scripts/figures/fig9_panels.py; Figure8_v2.ai is its output after Illustrator edits.
 Output: results/figures/Figure8_FBCNS.{pdf,png,tif}
 """
 import sys

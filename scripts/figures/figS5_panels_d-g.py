@@ -1,7 +1,10 @@
 """Additional file 6 - Supplementary Figure 1, panels d-g (+ a-c pasted as an image).
 
+Article (manuscript 261128): Additional file 10 - Fig. S5d-f (Additional file 6 - Fig. S1 in
+earlier drafts; panel g, SREBP targets, is now Fig. 10b).
+
 Source: script-57a21317.
-  a-c  raster of the composite written by figS1_panels_a-c.py (PCA, comparison design,
+  a-c  raster of the composite written by figS5_panels_a-c.py (PCA, comparison design,
        trafficking scatter); run that script first (run_all.sh does)
   d    proliferation markers + HHIP (log2 normalised counts)
   e    GSEA NES of the curated cell-cycle module in the 3 comparisons
@@ -76,7 +79,7 @@ go_gsea = pd.ExcelFile(DERIVED / 'development_results.xlsx')
 # Use development_results for GSEA_control_stable
 dm = dev.parse('GSEA_control_stable')
 
-# Panels a-c: composite produced by figS1_panels_a-c.py (results/figures/SuppFig1_composite.png);
+# Panels a-c: composite produced by figS5_panels_a-c.py (results/figures/SuppFig1_composite.png);
 # falls back to the stored copy data/figure_panels/SuppFig1_composite.png if not generated yet.
 _s1 = out('SuppFig1_composite.png')
 s1 = Image.open(_s1 if _s1.exists() else PANELS / 'SuppFig1_composite.png').convert('RGB')

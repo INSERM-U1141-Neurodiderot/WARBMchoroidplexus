@@ -1,5 +1,8 @@
 """Additional file 6 - Supplementary Figure 1, panels a-c.
 
+Article (manuscript 261128): Additional file 10 - Fig. S5a-c (Additional file 6 - Fig. S1 in
+earlier drafts).
+
   a  PCA of the 9 fibroblast cultures (pyDESeq2 VST, 500 most variable genes)
   b  comparison-design schematic with the number of genes at padj < 0.05 in each DESeq2
      comparison and the control-agreement rule

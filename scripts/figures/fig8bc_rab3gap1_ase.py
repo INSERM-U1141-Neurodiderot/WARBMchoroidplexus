@@ -5,6 +5,8 @@ Figure 1b-c - RAB3GAP1 allele-specific expression and RNA-seq coverage
 Source: rab3gap1_figure.py (team script that produced the panels pasted in Fig. 1;
 panel letters A/B here = Fig. 1b/1c, panel C (RPKM) was not used in the article).
 
+Article (manuscript 261128): Fig. 8b-c (Fig. 1b-c in earlier drafts).
+
 Panels:
   A  Allele-specific expression: fraction of reads carrying the paternal nonsense
      allele (c.68G>A / p.Trp23*) per condition                         -> Fig. 1b
@@ -15,7 +17,7 @@ Input: the output folder of scripts/rab3gap1_bam/quantif_plot.bash. Its small ta
 stored in data/derived/rab3gap1_multisample/ (per-base depth gzipped), so the figure can be
 redrawn without the BAM files.
 
-Usage:  python scripts/figures/fig1bc_rab3gap1_ase.py [results_dir]
+Usage:  python scripts/figures/fig8bc_rab3gap1_ase.py [results_dir]
 Output: results/figures/RAB3GAP1_ASE_figure.{pdf,png}
 
 Changes vs the original script (layout and computations unchanged):

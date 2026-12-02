@@ -122,18 +122,22 @@ def panel_letter(ax, letter, dx=-0.18, dy=1.02, fontsize=None):
             fontsize=fontsize, va="bottom", ha="left")
 
 
-def font_file(bold=False):
+def font_file(bold=False, italic=False):
     """Path to an Arial (or metric-compatible) TTF, used by PyMuPDF to retype text.
 
-    Override with the environment variables ARIAL_TTF / ARIAL_BOLD_TTF.
-    The original scripts used C:\\Windows\\Fonts\\arial.ttf / arialbd.ttf.
+    Override with the environment variables ARIAL_TTF / ARIAL_BOLD_TTF / ARIAL_ITALIC_TTF /
+    ARIAL_BOLD_ITALIC_TTF. The original scripts used C:\\Windows\\Fonts\\arial*.ttf.
     """
-    env = os.environ.get("ARIAL_BOLD_TTF" if bold else "ARIAL_TTF")
+    key = {(False, False): "ARIAL_TTF", (True, False): "ARIAL_BOLD_TTF",
+           (False, True): "ARIAL_ITALIC_TTF", (True, True): "ARIAL_BOLD_ITALIC_TTF"}[(bold, italic)]
+    env = os.environ.get(key)
     if env and Path(env).exists():
         return env
-    names = (["arialbd.ttf", "Arial Bold.ttf", "LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf"]
-             if bold else
-             ["arial.ttf", "Arial.ttf", "LiberationSans-Regular.ttf", "DejaVuSans.ttf"])
+    names = {(False, False): ["arial.ttf", "Arial.ttf", "LiberationSans-Regular.ttf", "DejaVuSans.ttf"],
+             (True, False): ["arialbd.ttf", "Arial Bold.ttf", "LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf"],
+             (False, True): ["ariali.ttf", "Arial Italic.ttf", "LiberationSans-Italic.ttf", "DejaVuSans-Oblique.ttf"],
+             (True, True): ["arialbi.ttf", "Arial Bold Italic.ttf", "LiberationSans-BoldItalic.ttf",
+                            "DejaVuSans-BoldOblique.ttf"]}[(bold, italic)]
     dirs = [Path(r"C:\Windows\Fonts"), Path("/Library/Fonts"), Path("/System/Library/Fonts/Supplemental"),
             Path.home() / ".fonts", Path.home() / ".local/share/fonts",
             Path("/usr/share/fonts"), Path("/usr/local/share/fonts"),
@@ -145,4 +149,4 @@ def font_file(bold=False):
             hit = next(iter(d.rglob(n)), None) if d.is_dir() else None
             if hit:
                 return str(hit)
-    raise FileNotFoundError("No Arial-compatible font found; set ARIAL_TTF / ARIAL_BOLD_TTF.")
+    raise FileNotFoundError(f"No Arial-compatible font found; set {key}.")

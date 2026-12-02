@@ -1,5 +1,9 @@
 """Figure 1 (final Python assembly, before the last Illustrator touch-up).
 
+Article (manuscript 261128): Fig. 8a-f. In earlier drafts this was Fig. 1 a-g; panel g (BRINP1
+western blot) moved to Additional file 2 - Fig. S1 and was replaced by the Hedgehog / CDH2
+panels drawn by fig8gh_hedgehog_cdh2.py, which also assembles the final Figure 8.
+
 Produces
   results/figures/Fig1c_RAB3GAP1_RAB3GAP2_RAB18_TBC1D20_Arial.{svg,png}
         stand-alone 4-gene panel (RAB3GAP1, RAB3GAP2, RAB18, TBC1D20; log2 normalised

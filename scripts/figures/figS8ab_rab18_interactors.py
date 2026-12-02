@@ -1,6 +1,9 @@
 """Additional file 12 - Supplementary Figure 6a-b: RAB18 BioID interactors (Kiss et al. 2023,
 J Biol Chem, Supplementary Table mmc3) versus the patient transcriptome.
 
+Article (manuscript 261128): Additional file 13 - Fig. S8a-b (Additional file 12 - Fig. S6 in
+earlier drafts).
+
 Source: script-ca0267d7. Inputs: DESeq2 tables + data/external/Kiss2023_JBC_mmc3.xlsx.
 Output: results/figures/figS_RAB18_interactors_vs_transcriptome.svg
 """

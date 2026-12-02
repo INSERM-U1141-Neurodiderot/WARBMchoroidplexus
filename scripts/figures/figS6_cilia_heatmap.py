@@ -1,5 +1,8 @@
 """Additional file 9 - Supplementary Figure 3: primary-cilium genes in patient fibroblasts.
 
+Article (manuscript 261128): Additional file 11 - Fig. S6 (Additional file 9 - Fig. S3 in
+earlier drafts).
+
 Source: script-c214a7e8. Self-contained: DESeq2 tables + raw count matrix.
 Computes 12 curated cilium modules (Table S3), per-sample module scores, the
 control-stable GSEA (20,000 random gene sets) and the gene heatmap.

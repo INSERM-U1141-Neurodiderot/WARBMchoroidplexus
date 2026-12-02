@@ -1,5 +1,8 @@
 """Additional file 14 - Supplementary Figure 8: secretion pathways classified by secretion mode.
 
+Article (manuscript 261128): Additional file 12 - Fig. S7 (Additional file 14 - Fig. S8 in
+earlier drafts).
+
 Source: script-470be226.
 FIX vs original export: the original script looked for the GSEA table in the wrong workbook
 and crashed; it now reads data/derived/secretion_modes_gsea.csv (found in the session inputs).

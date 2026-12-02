@@ -11,6 +11,9 @@ dependencies:
   - pillow
   - pymupdf
   - adjusttext
+  - lxml           # Fig. 8 assembly (SVG merge)
+  - svglib         # Fig. 8 PDF export (with reportlab)
+  - reportlab
   - pip
   - pip:
       - pydeseq2==0.5.4   # version used in the original analysis
