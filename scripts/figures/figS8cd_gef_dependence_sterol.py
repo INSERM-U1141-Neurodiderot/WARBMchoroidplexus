@@ -1,6 +1,9 @@
 """Additional file 12 - Supplementary Figure 6c-d: RAB3GAP- vs TRAPPII-dependence of RAB18
 interactors (Kiss et al. 2023) and log2FC of sterol-synthesis genes against each control line.
 
+Article (manuscript 261128): Additional file 13 - Fig. S8c-d (Additional file 12 - Fig. S6 in
+earlier drafts).
+
 Source: script-ddc32711. Inputs: DESeq2 tables + data/external/Kiss2023_JBC_mmc3.xlsx.
 Note: the per-gene 'status' computed by gstat() is not used by the plots.
 Output: results/figures/figS_Kiss_GEF_dependence_sterol.svg

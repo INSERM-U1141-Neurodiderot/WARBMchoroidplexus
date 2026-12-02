@@ -1,5 +1,9 @@
 """Additional file 15 - Supplementary Figure 9 (version 261122-FBCNS).
 
+Article (manuscript 261128): panel b (SREBP2 / SREBP1c targets) is Fig. 10b; panel a was split
+into Fig. 10a (lipid genes) and Additional file 14 - Fig. S9 (energy genes) outside this
+repository. This script reproduces the earlier combined Additional file 15 - Fig. S9.
+
 Source: script-1f352c0f.
   a  copied from data/figure_panels/Additional_file_15_-_Supplementary_Figure_9_261116-corrected.ai
      (53 energy/lipid genes heatmap, produced by figS9a_energy_lipid_heatmap.py then edited). Its embedded

@@ -4,9 +4,13 @@ Re-runs, for every imaging panel of the article, the two-group tests on the sour
 data/imaging/Analysis-Resume_Truchon-Dufour-Noel-et-al.xlsx and compares them with
   (1) the GraphPad Prism results pasted in the same workbook (test, P value, U / t), and
   (2) the test, p-value statement and n (ROIs / images / cells, fetuses) given in the figure
-      legends of the submitted manuscript (Truchon-Dufour-Noel-et-al_FBCNS_261122).
-Panels: Fig. 2d, 3b-c, S4b (Additional file 10), 4b-f, 5b-d, 6b-c, 7b-f; plus the BRINP1 western
-blot statistics re-checked in cell 826 (Fig. 1g, Additional file 7e).
+      legends of the submitted manuscript (Truchon-Dufour-Noel-et-al_FBCNS_261122; panel labels
+      follow the numbering of version 261128, legends n unchanged).
+Panels: Fig. 2b-c, 3b-f, 4b-f, 5b-d, 6d, 7b-c and S4b (Additional file 9); plus the BRINP1 western
+blot statistics re-checked in cell 826 (Additional file 2 - Fig. S1b).
+Numbering in versions up to 261122: 2d -> 6d, 3b-c -> 7b-c, 6b-c -> 2b-c, 7b-f -> 3b-f,
+S4b in Additional file 10 -> Additional file 9; BRINP1 blot Fig. 1g / Additional file 7e ->
+Additional file 2 - Fig. S1.
 
 Outputs (results/analysis/imaging_statistics_recheck.xlsx)
   tests          one row per comparison: n, mean +/- SEM, % change, Mann-Whitney (two-sided),
@@ -15,7 +19,7 @@ Outputs (results/analysis/imaging_statistics_recheck.xlsx)
   n_fetuses      per sheet / group: n, images, sections, fetuses in the workbook vs the legend
   prism_tables   every Prism result block found in the workbook (parsed)
   western_blot   cell 826 (team Prism values hard-coded in the original cell) + one-way ANOVA
-                 with Sidak multiple comparisons (Additional file 7e)
+                 with Sidak multiple comparisons (formerly Additional file 7e)
   iba1_chp       cell 929, only with --iba1-workbook (older Analysis-Resume_2601023.xlsx, sheet
                  ChP-IBA1-cell-density; IBA1 is not part of this article, file not in data/).
                  The verbatim cell read the control block one column to the right of its
@@ -23,7 +27,7 @@ Outputs (results/analysis/imaging_statistics_recheck.xlsx)
 
 Source: scripts/recovered/B8_imaging_statistics_rechecks.py, session 8039902e cells 563-564
 (col(), summ(): Mann-Whitney two-sided + Welch + Shapiro on every sheet), 565 (TARGET: Student
-t-test and Levene for Fig. 4d and 7d), 826 (TARGET: BRINP1 WB Welch / Mann-Whitney on team
+t-test and Levene for Fig. 4d and 3d, formerly 7d), 826 (TARGET: BRINP1 WB Welch / Mann-Whitney on team
 values) and 927-929 (TARGET: ChP IBA1 density, Mann-Whitney).
 Column indices and first data rows are those of cells 563-565.
 
@@ -130,9 +134,9 @@ def prism_p(s):
 #  legend test, legend p statement)  -- columns / rows as in cells 563-565
 MW, WE = 'Mann-Whitney', 'Welch'
 PANELS = [
-    ('2d', 'Primary_cilia_density', 'cilia per um2 ventricular surface', 1, 2, 2, 'Cilia-density_All', MW, '****p < 0.0001'),
-    ('3b', 'N-Cadherin-Mean-Fluo-intensity', 'N-cadherin MFI, germinal zone', 1, 2, 2, 'GZ-CTRLvsWARBM', MW, '****p < 0.0001'),
-    ('3c', 'N-Cadherin-Mean-Fluo-intensity', 'N-cadherin MFI, ventricular wall', 4, 5, 2, 'VW_CTRlvsWARBM', MW, '****p < 0.0001'),
+    ('6d', 'Primary_cilia_density', 'cilia per um2 ventricular surface', 1, 2, 2, 'Cilia-density_All', MW, '****p < 0.0001'),
+    ('7b', 'N-Cadherin-Mean-Fluo-intensity', 'N-cadherin MFI, germinal zone', 1, 2, 2, 'GZ-CTRLvsWARBM', MW, '****p < 0.0001'),
+    ('7c', 'N-Cadherin-Mean-Fluo-intensity', 'N-cadherin MFI, ventricular wall', 4, 5, 2, 'VW_CTRlvsWARBM', MW, '****p < 0.0001'),
     ('4b', 'TGN46+_Particles', 'TGN46 structures, total number', 2, 9, 4, 'Number-Parenchyma', WE, '****p < 0.0001'),
     ('4c', 'TGN46+_Particles', 'TGN46 structures, number at VW', 4, 11, 4, 'Number Ventricle Wall', WE, '****p < 0.0001'),
     ('4d', 'TGN46+_Particles', 'TGN46 structures, % at VW', 6, 13, 4, 'Proportion in VWall', MW, '****p < 0.0001'),
@@ -141,43 +145,43 @@ PANELS = [
     ('5b GZ', 'Lobe-Frontal-RAB18', 'RAB18 MFI, germinal zone (SVZ)', 2, 3, 3, 'Mean-RAB18-SVZ', MW, '****p < 0.0001'),
     ('5b VW', 'Lobe-Frontal-RAB18', 'RAB18 MFI, ventricular wall', 5, 6, 3, 'Mean-fluo-RAB18-VW', MW, '****p < 0.0001'),
     ('5d', 'Lobe-Frontal-RAB18', 'RAB18 MFI, cortical plate', 8, 9, 3, 'Mean-fluo-RAB18-CP', MW, '****p < 0.0001'),
-    ('6b', 'ChP-TGN46-RAB18-Mean-Fluo', 'RAB18 MFI, ChP', 5, 6, 2, 'RAB18_-Mean-fluorescence', MW, 'p = 0.9'),
-    ('6c', 'ChP-TGN46-RAB18-Mean-Fluo', 'TGN46 MFI, ChP', 2, 3, 2, 'TGN46-Mean-fluorescence', MW, 'p = 0.9'),
-    ('7b', 'RAB18-3D-ChP-Summary', 'RAB18 particles per cell', 1, 2, 2, 'Nb-particles', MW, '***p < 0.001 (text: p = 0.0001)'),
-    ('7c', 'RAB18-3D-ChP-Summary', 'particle volume (um3, per cell)', 10, 11, 2, 'Mean volume (per cell ; um^3)', MW, 'ns (no star)'),
-    ('7d', 'RAB18-3D-ChP-Summary', 'particle sphericity (per cell)', 7, 8, 2, 'Mean sphericity ratio (per cell)', WE, 'ns (no star)'),
-    ('7e', 'RAB18-3D-ChP-Summary', 'particle fluorescence intensity (per cell)', 13, 14, 2, 'Mean fluorescence intensity (per cell)', MW, '*p < 0.05 (text: p = 0.013)'),
-    ('7f', 'RAB18-3D-ChP-Summary', 'distance to nucleus (um, per cell)', 4, 5, 2, 'Mean-distances-to-nucleus', MW, '****p < 0.0001'),
-    # Additional file 10 (Fig. S4b): GZ vs VW within each group (no Prism block in the workbook)
+    ('2b', 'ChP-TGN46-RAB18-Mean-Fluo', 'RAB18 MFI, ChP', 5, 6, 2, 'RAB18_-Mean-fluorescence', MW, 'p = 0.9'),
+    ('2c', 'ChP-TGN46-RAB18-Mean-Fluo', 'TGN46 MFI, ChP', 2, 3, 2, 'TGN46-Mean-fluorescence', MW, 'p = 0.9'),
+    ('3b', 'RAB18-3D-ChP-Summary', 'RAB18 particles per cell', 1, 2, 2, 'Nb-particles', MW, '***p < 0.001 (text: p = 0.0001)'),
+    ('3c', 'RAB18-3D-ChP-Summary', 'particle volume (um3, per cell)', 10, 11, 2, 'Mean volume (per cell ; um^3)', MW, 'ns (no star)'),
+    ('3d', 'RAB18-3D-ChP-Summary', 'particle sphericity (per cell)', 7, 8, 2, 'Mean sphericity ratio (per cell)', WE, 'ns (no star)'),
+    ('3e', 'RAB18-3D-ChP-Summary', 'particle fluorescence intensity (per cell)', 13, 14, 2, 'Mean fluorescence intensity (per cell)', MW, '*p < 0.05 (text: p = 0.013)'),
+    ('3f', 'RAB18-3D-ChP-Summary', 'distance to nucleus (um, per cell)', 4, 5, 2, 'Mean-distances-to-nucleus', MW, '****p < 0.0001'),
+    # Additional file 9 (Fig. S4b): GZ vs VW within each group (no Prism block in the workbook)
     ('S4b FControl', 'N-Cadherin-Mean-Fluo-intensity', 'N-cadherin MFI, FControl GZ (A) vs VW (B)', 1, 4, 2, None, MW, '****p < 0.0001'),
     ('S4b FWARBM', 'N-Cadherin-Mean-Fluo-intensity', 'N-cadherin MFI, FWARBM GZ (A) vs VW (B)', 2, 5, 2, None, MW, '****p < 0.0001'),
 ]
 
 # Legends (manuscript 261122): n per group and number of fetuses
 LEGEND_N = {
-    '2d': ('48 images, 3 fetuses', '35 images, 1 fetus'),
-    '3b': ('325 ROIs, 27 images, 3 fetuses', '187 ROIs, 18 images, 1 fetus'),
-    '3c': ('135 ROIs, 27 images, 3 fetuses', '80 ROIs, 18 images, 1 fetus'),
+    '6d': ('48 images, 3 fetuses', '35 images, 1 fetus'),
+    '7b': ('325 ROIs, 27 images, 3 fetuses', '187 ROIs, 18 images, 1 fetus'),
+    '7c': ('135 ROIs, 27 images, 3 fetuses', '80 ROIs, 18 images, 1 fetus'),
     'S4b': ('GZ 325 / VW 135 ROIs, 3 fetuses', 'GZ 187 / VW 80 ROIs, 1 fetus'),
     '4b-f': ('23 images, 4 fetuses', '20 images, 1 fetus'),
     '5b GZ': ('108 ROIs, 4 fetuses', '90 ROIs, 1 fetus'),
     '5b VW': ('117 ROIs, 4 fetuses', '66 ROIs, 1 fetus'),
     '5d': ('96 ROIs, 4 fetuses', '72 ROIs, 1 fetus'),
-    '6b-c': ('57 ROIs, 2 fetuses', '40 ROIs, 1 fetus'),
-    '7b-f': ('49 cells, 2 fetuses', '40 cells, 1 fetus'),
+    '2b-c': ('57 ROIs, 2 fetuses', '40 ROIs, 1 fetus'),
+    '3b-f': ('49 cells, 2 fetuses', '40 cells, 1 fetus'),
 }
 # Workbook summary blocks: (legend key, sheet, label column, {row label: field}, [(group, column)])
 SUMMARY = [
-    ('2d', 'Primary_cilia_density', 0, [('FControl', 1), ('FWARBM', 2)]),
-    ('3b', 'N-Cadherin-Mean-Fluo-intensity', 7, [('FControl', 8), ('FWARBM', 9)]),
-    ('3c', 'N-Cadherin-Mean-Fluo-intensity', 7, [('FControl', 11), ('FWARBM', 12)]),
+    ('6d', 'Primary_cilia_density', 0, [('FControl', 1), ('FWARBM', 2)]),
+    ('7b', 'N-Cadherin-Mean-Fluo-intensity', 7, [('FControl', 8), ('FWARBM', 9)]),
+    ('7c', 'N-Cadherin-Mean-Fluo-intensity', 7, [('FControl', 11), ('FWARBM', 12)]),
     ('4b-f', 'TGN46+_Particles', 1, [('FControl', 2)]),
     ('4b-f', 'TGN46+_Particles', 8, [('FWARBM', 9)]),
     ('5b GZ', 'Lobe-Frontal-RAB18', 0, [('FControl', 1), ('FWARBM', 2)]),
     ('5b VW', 'Lobe-Frontal-RAB18', 0, [('FControl', 4), ('FWARBM', 5)]),
     ('5d', 'Lobe-Frontal-RAB18', 0, [('FControl', 7), ('FWARBM', 8)]),
-    ('6b-c', 'ChP-TGN46-RAB18-Mean-Fluo', 1, [('FControl', 2), ('FWARBM', 3)]),
-    ('7b-f', 'RAB18-3D-ChP-Summary', 0, [('FControl', 1), ('FWARBM', 2)]),
+    ('2b-c', 'ChP-TGN46-RAB18-Mean-Fluo', 1, [('FControl', 2), ('FWARBM', 3)]),
+    ('3b-f', 'RAB18-3D-ChP-Summary', 0, [('FControl', 1), ('FWARBM', 2)]),
 ]
 FIELDS = {'n images': 'images', 'n': 'n', 'n rois': 'ROIs', 'n cells': 'cells',
           'n sections': 'sections', 'n sections/ fetus': 'sections per fetus', 'n fetus': 'fetuses'}
@@ -224,7 +228,7 @@ def western_blot():
         rows.append({'comparison': nm, 'test': 'Welch / Mann-Whitney (cell 826)',
                      'fold WARBM/CTRL': np.mean(b) / np.mean(a), 'p_Welch': t_.pvalue,
                      'p_MannWhitney': stats.mannwhitneyu(b, a).pvalue})
-    # one-way ANOVA over the 4 DMSO/BAF groups + Sidak (Additional file 7e: p = 0.34)
+    # one-way ANOVA over the 4 DMSO/BAF groups + Sidak (formerly Additional file 7e: p = 0.34)
     groups = {'CTRL DMSO': cd, 'WARBM DMSO': wd, 'CTRL BAF': cb, 'WARBM BAF': wbf}
     an = stats.f_oneway(*groups.values())
     rows.append({'comparison': 'one-way ANOVA, 4 groups (CTRL/WARBM x DMSO/BAF)', 'test': 'one-way ANOVA',
@@ -324,7 +328,7 @@ def main():
     print('4d Student', stats.ttest_ind(a, b).pvalue, 'Levene', stats.levene(a, b).pvalue)
     d = sheets['RAB18-3D-ChP-Summary']
     a, b = col(d, 7, 2), col(d, 8, 2)
-    print('7d Student', stats.ttest_ind(a, b).pvalue, 'Levene', stats.levene(a, b).pvalue)
+    print('3d Student', stats.ttest_ind(a, b).pvalue, 'Levene', stats.levene(a, b).pvalue)
 
     NF = n_fetus_table(xl)
     WBt = western_blot()

@@ -1,5 +1,8 @@
 """B7 - BRINP1 western blot densitometry (fetal brain, Fig. 1g; fibroblasts, Additional file 7).
 
+Article (manuscript 261128): Additional file 2 - Fig. S1 (uncropped blots and BRINP1/actin
+ratio in fibroblasts and fetal brain); in earlier drafts Fig. 1g and Additional file 7.
+
 Integrated band density (inverted 8-bit grey levels, local background subtracted) of BRINP1
 (88 kDa) and actin, computed in Python from the chemiluminescence images (not ImageJ).
 

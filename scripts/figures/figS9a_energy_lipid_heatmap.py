@@ -1,6 +1,10 @@
 """Additional file 15 - Supplementary Figure 9a: 53 energy / lipid genes changed in patient cells
 with control lines in agreement.
 
+Article (manuscript 261128): source heatmap of Fig. 10a (29 lipid genes) and Additional file 14 -
+Fig. S9 (24 energy genes). In earlier drafts the 53 genes formed one heatmap (Additional file 15 -
+Fig. S9a); the split into two figures was done outside this repository.
+
 Heatmap of per-culture z-scores (log2 Eoulsan-normalised counts) of the 53 'kept' metabolic genes
 (control-stable and changed vs both controls), grouped by category (Energy / Lipid) and pathway
 module, with the patient mean log2FC vs both controls as bars. 170 mm wide (journal width).

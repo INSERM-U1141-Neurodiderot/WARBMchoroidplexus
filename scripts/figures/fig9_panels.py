@@ -1,5 +1,7 @@
 """Figure 8 a-b: trafficking / lipid module GSEA (control-stable genes) and gene log2FC grid.
 
+Article (manuscript 261128): Fig. 9 (Fig. 8 in earlier drafts).
+
 Produces
   results/figures/Figure8_lysosome_trafficking_secretion_lipid_Arial.{svg,png}
     a  NES of the 17 trafficking/autophagy modules (primary cilium excluded) and 6 lipid
@@ -10,7 +12,7 @@ Produces
        9 groups, all changed in the same direction vs both controls (padj < 0.05) and
        control-stable; '*' = baseMean < 100
   This SVG was then edited in Illustrator -> data/figure_panels/Figure8_v2.ai
-  -> Main/Figure 8-corrected.ai (re-typeset by fig8_layout.py).
+  -> Main/Figure 8-corrected.ai (re-typeset by fig9_layout.py).
 
 Inputs
   data/rnaseq/deseq2_Patient_vs_Controle1.csv, deseq2_Patient_vs_Controle2.csv,
